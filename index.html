@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#10110e">
+    <meta name="description" content="Train eye-to-toe reaction time. Put the phone on the floor and tap with the foot it asks for.">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="apple-mobile-web-app-title" content="Toe Time">
+    <title>Toe Time</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <link rel="manifest" href="manifest.json">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div id="app">
+      <section id="screen-home" class="screen">
+        <div class="home-copy">
+          <p class="kicker">Eye to toe</p>
+          <h1>TOETIME</h1>
+          <p class="lede">Sit on a chair. Put the phone on the floor in front of you. Tap with the foot the screen asks for.</p>
+          <ul class="feet">
+            <li class="is-left">Left<small>Blue · low tone</small></li>
+            <li class="is-right">Right<small>Orange · high tone</small></li>
+          </ul>
+          <p class="note">If a foot touches down before the signal, that round starts over.</p>
+
+          <div class="block">
+            <p class="kicker" id="rounds-label">Rounds</p>
+            <div class="rounds" role="group" aria-labelledby="rounds-label">
+              <button type="button" data-rounds="5" aria-pressed="true">5</button>
+              <button type="button" data-rounds="10" aria-pressed="false">10</button>
+              <button type="button" data-rounds="20" aria-pressed="false">20</button>
+            </div>
+          </div>
+
+          <p id="history-line" class="history" hidden></p>
+        </div>
+
+        <div class="dock">
+          <p class="record">Record <strong id="record-value">—</strong></p>
+          <button type="button" id="start-btn" class="start-btn">
+            <span class="start-kicker">Game mode</span>
+            <span class="start-title">Start</span>
+          </button>
+          <p id="ios-hint" class="hint" hidden>On iPhone: tap Share, then Add to Home Screen, and open Toe Time from there. That hides the browser.</p>
+          <button type="button" id="exit-fs-btn" class="text-btn" hidden>Leave game mode</button>
+        </div>
+      </section>
+
+      <section id="screen-countdown" class="screen" hidden>
+        <button type="button" id="cancel-btn" class="text-btn corner">Cancel</button>
+        <div class="stack">
+          <p class="kicker">Put the phone down</p>
+          <p id="count-num" class="mega" aria-live="assertive">5</p>
+          <p class="sub">Keep both feet up when the count ends.</p>
+        </div>
+      </section>
+
+      <section id="screen-play" class="screen" hidden>
+        <div class="play-top">
+          <span id="round-label">1 / 5</span>
+          <span id="exit-hint" data-exit>Hold to exit<span class="hold-bar"></span></span>
+        </div>
+        <div id="play-stage">
+          <div id="wait-view" class="wait">
+            <div class="fix" aria-hidden="true"></div>
+            <p class="sub">Feet up</p>
+          </div>
+          <div id="go-view" class="foot-left" hidden>Left</div>
+          <div id="flash-view" class="flash" hidden aria-live="assertive">
+            <p id="flash-value" class="mega">0</p>
+            <p id="flash-sub" class="sub">ms</p>
+          </div>
+        </div>
+        <div class="play-bottom">
+          <span id="last-label"></span>
+        </div>
+      </section>
+
+      <section id="screen-summary" class="screen" hidden>
+        <div class="summary-score">
+          <p id="sum-kicker" class="kicker">Done</p>
+          <p id="sum-avg" class="mega">0</p>
+          <p id="sum-grade" class="sub">ms average</p>
+          <div class="foot-summary">
+            <p class="is-left"><span>Left</span><strong id="sum-left">—</strong></p>
+            <p class="is-right"><span>Right</span><strong id="sum-right">—</strong></p>
+          </div>
+          <div class="stats">
+            <p><span>Best</span><strong id="sum-best">—</strong></p>
+            <p><span>Slowest</span><strong id="sum-worst">—</strong></p>
+            <p><span id="sum-record-label">Record</span><strong id="sum-record">—</strong></p>
+          </div>
+          <p id="sum-early" class="hint" hidden></p>
+          <p class="hint scale">Flash under 450 ms · Good under 650 · Ok under 850</p>
+        </div>
+        <div class="summary-detail">
+          <ol id="sum-list" class="bars"></ol>
+          <div class="dock">
+            <button type="button" id="again-btn" class="start-btn">
+              <span class="start-kicker">Same setup</span>
+              <span class="start-title">Again</span>
+            </button>
+            <button type="button" id="home-btn" class="text-btn">Back</button>
+          </div>
+        </div>
+      </section>
+    </div>
+    <noscript>Toe Time needs JavaScript to measure reaction time.</noscript>
+    <script src="app.js"></script>
+  </body>
+</html>
