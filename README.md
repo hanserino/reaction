@@ -10,7 +10,7 @@ The pages are static and can be hosted directly on GitHub Pages.
 2. Choose 5, 10, or 20 rounds and press **Start**. That opens game mode and keeps the screen awake.
 3. Put the phone on the floor during the countdown. Portrait and landscape both work.
 4. Keep both feet up. Watch the cross.
-5. Tap as fast as you can with the foot the signal names. A blue screen and a low tone mean left. An orange screen and a high tone mean right.
+5. Tap the lit half with that foot. Left is the blue field on the left, with a low tone. Right is the orange field on the right, with a high tone. The dark half counts as the other foot.
 6. If you tap before the signal, that round starts over.
 
 Time is measured from the moment the signal appears until your foot hits the glass. Flash is under 450 ms, good under 650, ok under 850. Your record and recent sessions stay on the phone.

@@ -24,12 +24,12 @@
         <div class="home-copy">
           <p class="kicker">Eye to toe</p>
           <h1>TOETIME</h1>
-          <p class="lede">Sit on a chair. Put the phone on the floor in front of you. Tap with the foot the screen asks for.</p>
+          <p class="lede">Sit on a chair. Put the phone on the floor in front of you. Tap the lit half with that foot.</p>
           <ul class="feet">
-            <li class="is-left">Left<small>Blue · low tone</small></li>
-            <li class="is-right">Right<small>Orange · high tone</small></li>
+            <li class="is-left">Left<small>Left half · low tone</small></li>
+            <li class="is-right">Right<small>Right half · high tone</small></li>
           </ul>
-          <p class="note">If a foot touches down before the signal, that round starts over.</p>
+          <p class="note">The dark half counts as the other foot. A tap before the signal starts the round over.</p>
 
           <div class="block">
             <p class="kicker" id="rounds-label">Rounds</p>
@@ -73,7 +73,10 @@
             <div class="fix" aria-hidden="true"></div>
             <p class="sub">Feet up</p>
           </div>
-          <div id="go-view" class="foot-left" hidden>Left</div>
+          <div id="go-view" hidden>
+            <div class="zone" data-foot="left"></div>
+            <div class="zone" data-foot="right"></div>
+          </div>
           <div id="flash-view" class="flash" hidden aria-live="assertive">
             <p id="flash-value" class="mega">0</p>
             <p id="flash-sub" class="sub">ms</p>

@@ -465,26 +465,46 @@ h1 {
   position: absolute;
   inset: 0;
   display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+#go-view::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: var(--line);
+}
+
+.zone {
+  display: grid;
   place-items: center;
-  padding: 16px;
+  padding: 12px;
   overflow: hidden;
-  font-size: clamp(64px, 22vmin, 200px);
+  font-size: clamp(40px, 8vw, 140px);
   font-weight: 900;
   letter-spacing: -0.05em;
   line-height: 0.85;
   text-align: center;
   text-transform: uppercase;
+}
+
+.zone.is-dead {
+  background: transparent;
+}
+
+.zone[data-foot="left"].is-live {
+  background: var(--left);
+  color: var(--left-ink);
   animation: pop 160ms ease-out;
 }
 
-#go-view.foot-left {
-  background: var(--left);
-  color: var(--left-ink);
-}
-
-#go-view.foot-right {
+.zone[data-foot="right"].is-live {
   background: var(--right);
   color: var(--right-ink);
+  animation: pop 160ms ease-out;
 }
 
 .play-bottom {
@@ -709,7 +729,7 @@ h1 {
 
 @media (prefers-reduced-motion: reduce) {
   .fix,
-  #go-view,
+  .zone.is-live,
   #exit-hint.holding .hold-bar {
     animation: none;
     transition: none;

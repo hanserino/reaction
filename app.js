@@ -47,6 +47,7 @@ let rounds = 5;
 let trials = [];
 let deck = [];
 let early = 0;
+let wrong = 0;
 let state = "home";
 let session = false;
 let epoch = 0;
@@ -316,6 +317,7 @@ function beginRun() {
   trials = [];
   deck = dealFeet(rounds);
   early = 0;
+  wrong = 0;
   session = true;
   clearTone();
   showScreen("countdown");
@@ -355,9 +357,18 @@ function waitRound() {
 }
 
 function paintFoot(foot) {
-  goView.classList.remove("foot-left", "foot-right");
-  goView.classList.add(foot === "right" ? "foot-right" : "foot-left");
-  goView.textContent = footLabel(foot);
+  goView.dataset.live = foot;
+  for (const zone of goView.querySelectorAll(".zone")) {
+    const live = zone.dataset.foot === foot;
+    zone.classList.toggle("is-live", live);
+    zone.classList.toggle("is-dead", !live);
+    zone.textContent = live ? footLabel(foot) : "";
+  }
+}
+
+function tappedFoot(event) {
+  const rect = playScreen.getBoundingClientRect();
+  return event.clientX - rect.left < rect.width / 2 ? "left" : "right";
 }
 
 function showStimulus() {
@@ -429,6 +440,18 @@ function onHit() {
   });
 }
 
+function onWrongFoot(tapped) {
+  wrong += 1;
+  invalidate();
+  vibrate([40, 50, 40]);
+  showFlash({
+    word: true,
+    mega: "Wrong foot",
+    sub: tapped === "right" ? "That was the right" : "That was the left",
+    tone: footTone(tapped),
+  });
+}
+
 function onMiss() {
   if (state !== "go") return;
   invalidate();
@@ -460,16 +483,17 @@ function finish() {
     times,
     feet: trials.map((trial) => trial.foot),
     early,
+    wrong,
   });
   store.sessions = store.sessions.slice(0, 12);
   store.rounds = rounds;
   saveStore(store);
-  renderSummary({ avg, best, worst, early, isRecord, record: store.best });
+  renderSummary({ avg, best, worst, early, wrong, isRecord, record: store.best });
   showScreen("summary");
   if (isRecord) vibrate([20, 30, 20, 30, 40]);
 }
 
-function renderSummary({ avg, best, worst, early: earlyCount, isRecord, record }) {
+function renderSummary({ avg, best, worst, early: earlyCount, wrong: wrongCount, isRecord, record }) {
   sumAvg.textContent = String(avg);
   sumGrade.textContent = `ms average · ${grade(avg)}`;
   sumBest.textContent = `${best} ms`;
@@ -479,12 +503,11 @@ function renderSummary({ avg, best, worst, early: earlyCount, isRecord, record }
   sumRecordLabel.classList.toggle("is-hot", isRecord);
   sumLeft.textContent = formatFootAverage("left");
   sumRight.textContent = formatFootAverage("right");
-  if (earlyCount > 0) {
-    sumEarly.hidden = false;
-    sumEarly.textContent = earlyCount === 1 ? "1 too soon" : `${earlyCount} too soon`;
-  } else {
-    sumEarly.hidden = true;
-  }
+  const notes = [];
+  if (earlyCount > 0) notes.push(earlyCount === 1 ? "1 too soon" : `${earlyCount} too soon`);
+  if (wrongCount > 0) notes.push(wrongCount === 1 ? "1 wrong foot" : `${wrongCount} wrong foot`);
+  sumEarly.hidden = notes.length === 0;
+  sumEarly.textContent = notes.join(" · ");
   sumList.replaceChildren();
   const max = Math.max(...trials.map((trial) => trial.ms));
   trials.forEach((trial, index) => {
@@ -526,7 +549,9 @@ function onPointerDown(event) {
   pointerId = event.pointerId;
   event.preventDefault();
   if (state === "go") {
-    onHit();
+    const tapped = tappedFoot(event);
+    if (tapped === currentFoot()) onHit();
+    else onWrongFoot(tapped);
     return;
   }
   if (event.target.closest("[data-exit]")) {
